@@ -106,7 +106,7 @@ function PropertiesComponent({
     resolver: zodResolver(propertiesSchema),
     mode: "onBlur",
     defaultValues: {
-      height: element.extraAttribute.title,
+      height: element.extraAttribute.height,
     },
   });
 
