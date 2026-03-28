@@ -9,7 +9,7 @@ function ErrorPage({ error }: { error: Error }) {
     console.error(error);
   }, [error]);
   return (
-    <div className="flex items-center justify-center ">
+    <div className="flex h-full w-full items-center justify-center gap-4">
       <div className="text-destructive text-2xl ">Something went wrong!</div>
       <Button>
         <Link href="/">Back to Home</Link>

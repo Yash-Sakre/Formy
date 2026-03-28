@@ -1,11 +1,13 @@
-import React from "react";
-import { ImSpinner2 } from "react-icons/im";
+import { RouteLoadingScreen } from "@/components/RouteLoadingScreen";
 
 function LoadingPage() {
   return (
-    <div className="flex items-center justify-center w-full h-full">
-      <ImSpinner2 className="animate-spin w-12 h-12" />
-    </div>
+    <RouteLoadingScreen
+      compact
+      className="min-h-0 border-white/0 bg-transparent p-0 shadow-none"
+      title="Loading form analytics"
+      description="Pulling submission stats, response history, and share details."
+    />
   );
 }
 

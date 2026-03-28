@@ -45,17 +45,17 @@ async function FormDetailPage({ params }: { params: { id: string } }) {
 
   return (
     <>
-      <div className="py-5  border-muted w-full  container">
+      <div className="py-5  border-muted w-full  ">
         <div className="flex items-center justify-between pb-5 w-full border-b border-muted">
           <h1 className="text-4xl font-bold truncate">{form.name}</h1>
           <VisitBtn shareUrl={form.shareURL} />
         </div>
         <div className="py-4 border-b border-muted">
-          <div className="container flex gap-2 items-center justify-between">
+          <div className="flex gap-2 items-center justify-between">
             <FormShareLink shareUrl={form.shareURL} />
           </div>
         </div>
-        <div className="w-full pt-8 gap-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 container">
+        <div className="w-full pt-8 gap-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 ">
           <StatsCard
             title="Total Visits"
             loading={false}
@@ -85,7 +85,7 @@ async function FormDetailPage({ params }: { params: { id: string } }) {
             value={bounceRate.toLocaleString() + "%" || ""}
           />
         </div>
-        <div className="container pt-10">
+        <div className=" pt-10">
           <SubmissionsTable id={form.id} />
         </div>
       </div>
@@ -122,8 +122,8 @@ async function SubmissionsTable({ id }: { id: number }) {
         {
           columns.push({
             id: element.id,
-            label: element.extraAttribute?.label,
-            required: element.extraAttribute?.required,
+            label: element.extraAttribute?.label as string,
+            required: element.extraAttribute?.required as boolean,
             type: element.type,
           });
         }
@@ -145,7 +145,7 @@ async function SubmissionsTable({ id }: { id: number }) {
 
   return (
     <>
-      <div className="text-2xl container font-bold ">Submissions</div>
+      <div className="text-2xl font-bold ">Submissions</div>
       <div>
         <Table>
           <TableCaption>A list of recent Submissions.</TableCaption>

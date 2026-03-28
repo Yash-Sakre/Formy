@@ -27,6 +27,10 @@ import {
 } from "@/components/ui/form";
 import { Button } from "../ui/button";
 import { cn } from "@/lib/utils";
+import {
+  DesignerElementShell,
+  DesignerPreviewInput,
+} from "../DesignerElementPreview";
 
 
 const type: ElementsType = "NumberField";
@@ -91,14 +95,22 @@ function DesignerComponent({
 
   const { label, helperText, placeholder, required } = element.extraAttribute;
   return (
-    <div className="flex flex-col gap-1 w-full items-start">
-      <Label className="text-md font-medium flex gap-1">
-        {label}
-        {required && <p>*</p>}
-      </Label>
-      <Input readOnly type="number" disabled placeholder={placeholder} />
-      {helperText && <p className="text-sm font-medium mt-1">{helperText}</p>}
-    </div>
+    <DesignerElementShell
+      badge="Number input"
+      title={label}
+      helperText={helperText}
+      required={required}
+      tone="cyan"
+    >
+      <DesignerPreviewInput
+        placeholder={placeholder}
+        suffix={
+          <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/45">
+            Numeric
+          </span>
+        }
+      />
+    </DesignerElementShell>
   );
 }
 

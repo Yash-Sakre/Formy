@@ -28,6 +28,7 @@ import {
 import { Button } from "../ui/button";
 import { cn } from "@/lib/utils";
 import { LuHeading1 } from "react-icons/lu";
+import { DesignerElementShell } from "../DesignerElementPreview";
 
 const type: ElementsType = "TitleField";
 
@@ -77,13 +78,19 @@ function DesignerComponent({
 
   const { title } = element.extraAttribute;
   return (
-    <div className="flex flex-col gap-1 w-full items-start">
-      <Label className="text-muted-foreground">
-        Title field
-      </Label>
-        <p className="text-xl">{title}</p> 
-      
-    </div>
+    <DesignerElementShell
+      badge="Title block"
+      title="Hero heading"
+      meta="Display"
+      tone="fuchsia"
+    >
+      <div className="space-y-2">
+        <p className="text-3xl font-semibold tracking-tight text-white">
+          {title}
+        </p>
+        <div className="h-1 w-20 rounded-full bg-gradient-to-r from-fuchsia-300/80 to-cyan-300/50" />
+      </div>
+    </DesignerElementShell>
   );
 }
 

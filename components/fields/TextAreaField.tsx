@@ -30,6 +30,10 @@ import { cn } from "@/lib/utils";
 import { Textarea } from "../ui/textarea";
 import { BsTextareaResize } from "react-icons/bs";
 import { Slider } from "../ui/slider";
+import {
+  DesignerElementShell,
+  DesignerPreviewTextarea,
+} from "../DesignerElementPreview";
 
 const type: ElementsType = "TextAreaField";
 
@@ -96,14 +100,16 @@ function DesignerComponent({
   const { label, helperText, placeholder, required, rows } =
     element.extraAttribute;
   return (
-    <div className="flex flex-col gap-1 w-full items-start ">
-      <Label className="text-md font-medium flex gap-1">
-        {label}
-        {required && <p>*</p>}
-      </Label>
-      <Textarea  readOnly disabled placeholder={placeholder} />
-      {helperText && <p className="text-sm font-medium mt-1">{helperText}</p>}
-    </div>
+    <DesignerElementShell
+      badge="Textarea"
+      title={label}
+      meta={`${rows} rows`}
+      helperText={helperText || placeholder}
+      required={required}
+      tone="emerald"
+    >
+      <DesignerPreviewTextarea rows={Math.max(3, rows)} />
+    </DesignerElementShell>
   );
 }
 

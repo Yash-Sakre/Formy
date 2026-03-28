@@ -1,23 +1,30 @@
 "use client";
 
-import React, { useState } from "react";
-import DesignerSideBar from "./DesignerSideBar";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import {
   DragEndEvent,
   useDndMonitor,
   useDraggable,
   useDroppable,
 } from "@dnd-kit/core";
-import { cn } from "@/lib/utils";
-import useDesigner from "./hooks/useDesigner";
+import {
+  Layers3,
+  MousePointerClick,
+  SquarePen,
+  Trash2,
+  WandSparkles,
+} from "lucide-react";
+import React, { ReactNode, useState } from "react";
+import ElementsPropertiesForm from "./ElementsPropertiesForm";
+import FormElementSidebar from "./FormElementSidebar";
 import {
   ElementsType,
   FormElementInstance,
   FormElements,
 } from "./FormElements";
+import useDesigner from "./hooks/useDesigner";
 import { idGenerator } from "@/lib/idGenerator";
-import { Button } from "@/components/ui/button";
-import { BiSolidTrash } from "react-icons/bi";
 
 function Designer() {
   const {
@@ -41,7 +48,6 @@ function Designer() {
 
       const designerbtn = active.data?.current?.isDesignerBtnElement;
 
-      // Case 1
       const isDroppingOverDesignerDropArea =
         over?.data.current?.isDesignerDropArea;
 
@@ -50,15 +56,12 @@ function Designer() {
 
       if (droppingSidebarBtnOverDesignerDropArea) {
         const type = active.data?.current?.type;
-        const newElements = FormElements[type as ElementsType].construct(
-          idGenerator()
-        );
+        const newElements =
+          FormElements[type as ElementsType].construct(idGenerator());
 
         addElements(elements.length, newElements);
         return;
       }
-
-      //Case 2
 
       const isDroppingOverDesignerElementTopHalf =
         over?.data.current?.isTopHalfDesignerElement;
@@ -74,16 +77,18 @@ function Designer() {
 
       if (droppingSidebarBtnOverDesignerElement) {
         const type = active.data?.current?.type;
-        const newElements = FormElements[type as ElementsType].construct(
-          idGenerator()
-        );
+        const newElements =
+          FormElements[type as ElementsType].construct(idGenerator());
 
         const overId = over?.data?.current?.elementId;
-
         const overElementIndex = elements.findIndex((el) => el.id === overId);
-        if (overElementIndex === -1) throw new Error("element not found");
+
+        if (overElementIndex === -1) {
+          throw new Error("element not found");
+        }
 
         let indexForNewElement = overElementIndex;
+
         if (isDroppingOverDesignerElementBottomHalf) {
           indexForNewElement = overElementIndex + 1;
         }
@@ -91,8 +96,6 @@ function Designer() {
         addElements(indexForNewElement, newElements);
         return;
       }
-
-      //case 3
 
       const isDraggingDesignerElement = active.data?.current?.isDesignerElement;
 
@@ -104,11 +107,13 @@ function Designer() {
         const overId = over?.data?.current?.elementId;
 
         const activeElementIndex = elements.findIndex(
-          (el) => el.id === activeId
+          (el) => el.id === activeId,
         );
         const overElementIndex = elements.findIndex((el) => el.id === overId);
-        if (activeElementIndex === -1 || overElementIndex === -1)
+
+        if (activeElementIndex === -1 || overElementIndex === -1) {
           throw new Error("element not found");
+        }
 
         const activeElement = { ...elements[activeElementIndex] };
         removeElements(activeId);
@@ -124,53 +129,113 @@ function Designer() {
   });
 
   return (
-    <div className="flex w-full h-full ">
-      <div
-        className="p-4 w-full bg-[url(/paper.svg)] border bg-accent"
-        onClick={() => {
-          if (selectedElement) setSelectedElement(null);
-        }}
+    <div className="grid h-full min-h-0 w-full gap-4 xl:grid-cols-[20%_minmax(0,50%)_30%]">
+      <BuilderPanel
+        icon={<SquarePen className="h-4 w-4 text-fuchsia-200" />}
+        title="Element properties"
+        description={
+          selectedElement
+            ? "Fine-tune the selected field from this control panel."
+            : "Select an element on the canvas to edit."
+        }
       >
-        <div
-          ref={droppable.setNodeRef}
-          className={cn(
-            "bg-background max-w-[920px] h-full  rounded-xl border m-auto  flex flex-col  justify-start flex-1 overflow-y-auto flex-grow",
-            droppable.isOver && "ring-4 ring-primary ring-inset"
-          )}
-        >
-          {!droppable.isOver && elements.length === 0 && (
-            <p className="text-3xl text-muted-foreground flex flex-grow items-center font-bold justify-center">
-              Drop Here
-            </p>
-          )}
+        {selectedElement ? (
+          <ElementsPropertiesForm />
+        ) : (
+          <PropertiesEmptyState />
+        )}
+      </BuilderPanel>
 
-          {droppable.isOver && elements.length === 0 && (
-            <div className="p-4 w-full">
-              <div className="h-[120px] rounded-md bg-primary/20"></div>
+      <section className="order-first flex min-h-0 flex-col overflow-hidden rounded-[30px] border border-white/10 bg-white/[0.03] shadow-[0_30px_90px_-60px_rgba(0,0,0,0.95)] xl:order-none">
+        <div className="shrink-0 border-b border-white/10 px-5 py-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-sm font-medium text-white">Canvas</p>
+              <p className="text-sm text-white/50">
+                Build in the center, scroll freely, and reorder elements as you
+                go.
+              </p>
             </div>
-          )}
-
-          {elements.length > 0 && (
-            <div className="flex flex-col text-foreground gap-2 p-4 w-full">
-              {elements.map((element) => {
-                return (
-                  <DesginerElementWrapper key={element.id} element={element} />
-                );
-              })}
+            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-white/55">
+              <Layers3 className="h-3.5 w-3.5 text-cyan-200" />
+              {elements.length} elements
             </div>
-          )}
+          </div>
         </div>
-      </div>
-      <DesignerSideBar />
+        <div
+          className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden bg-[radial-gradient(circle_at_top,rgba(192,132,252,0.08),transparent_28%)] p-3 sm:p-5"
+          onClick={() => {
+            if (selectedElement) {
+              setSelectedElement(null);
+            }
+          }}
+        >
+          <div className="min-h-[max(100%,45rem)] rounded-[28px] ">
+            <div
+              ref={droppable.setNodeRef}
+              className={cn(
+                "mx-auto flex min-h-full flex-col rounded-[28px]  bg-[#05060a]  shadow-[0_30px_120px_-80px_rgba(255,255,255,0.18)] sm:p-8",
+                droppable.isOver &&
+                  "ring-2 ring-fuchsia-400/80 ring-offset-4 ring-offset-transparent",
+              )}
+            >
+              {!droppable.isOver && elements.length === 0 && (
+                <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-3xl border border-dashed border-fuchsia-400/40 bg-fuchsia-400/10">
+                    <WandSparkles className="h-7 w-7 text-fuchsia-200" />
+                  </div>
+                  <div className="space-y-2">
+                    <p className="text-3xl font-semibold tracking-tight text-white">
+                      Drop your first field here
+                    </p>
+                    <p className="max-w-md text-sm leading-6 text-white/50">
+                      Use the element library on the right, then tune the
+                      selected field from the properties panel on the left.
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {droppable.isOver && elements.length === 0 && (
+                <div className="flex flex-1 items-center justify-center">
+                  <div className="w-full rounded-[24px] border border-dashed border-fuchsia-300/50 bg-fuchsia-400/10 p-8 text-center text-sm font-medium uppercase tracking-[0.24em] text-fuchsia-100">
+                    Release to add element
+                  </div>
+                </div>
+              )}
+
+              {elements.length > 0 && (
+                <div className="flex flex-col gap-3 pb-2 text-foreground">
+                  {elements.map((element) => (
+                    <DesginerElementWrapper
+                      key={element.id}
+                      element={element}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <BuilderPanel
+        icon={<MousePointerClick className="h-4 w-4 text-cyan-200" />}
+        title="Element library"
+        description="Drag fields from here into the center canvas."
+      >
+        <FormElementSidebar />
+      </BuilderPanel>
     </div>
   );
 }
 
 function DesginerElementWrapper({ element }: { element: FormElementInstance }) {
   const [mouseIsOver, setMouseIsOver] = useState<boolean>(false);
-  const { removeElements, setSelectedElement } = useDesigner();
+  const { removeElements, setSelectedElement, selectedElement } = useDesigner();
 
   const DesignerElement = FormElements[element.type].designerComponent;
+  const isSelected = selectedElement?.id === element.id;
 
   const topHalf = useDroppable({
     id: element.id + "-top",
@@ -199,12 +264,18 @@ function DesginerElementWrapper({ element }: { element: FormElementInstance }) {
     },
   });
 
-  if (draggable.isDragging) return null;
+  if (draggable.isDragging) {
+    return null;
+  }
 
   return (
     <div
       ref={draggable.setNodeRef}
-      className="relative h-[120px] flex flex-col text-foreground hover:cursor-pointer rounded-md ring-1 ring-accent ring-inset w-full"
+      className={cn(
+        "group relative flex min-h-[132px] flex-col overflow-hidden rounded-[28px] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.018))] p-4 transition-all duration-200 hover:cursor-pointer hover:border-fuchsia-300/30 hover:shadow-[0_30px_80px_-55px_rgba(192,132,252,0.6)]",
+        isSelected &&
+          "border-fuchsia-300/45 bg-[linear-gradient(180deg,rgba(192,132,252,0.11),rgba(255,255,255,0.025))] shadow-[0_30px_90px_-60px_rgba(192,132,252,0.7)]",
+      )}
       onMouseEnter={() => setMouseIsOver(true)}
       onMouseLeave={() => setMouseIsOver(false)}
       onClick={(e) => {
@@ -214,49 +285,118 @@ function DesginerElementWrapper({ element }: { element: FormElementInstance }) {
       {...draggable.listeners}
       {...draggable.attributes}
     >
+      <div className="pointer-events-none absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-fuchsia-300/60 to-cyan-300/10" />
+      <div className="pointer-events-none absolute right-0 top-0 h-28 w-28 rounded-full bg-fuchsia-400/8 blur-3xl transition-opacity duration-200 group-hover:opacity-100" />
       <div
         ref={topHalf.setNodeRef}
-        className="absolute  w-full h-1/2 rounded-t-lg top-0"
-      ></div>
+        className="absolute left-0 top-0 h-1/2 w-full rounded-t-[24px]"
+      />
       <div
         ref={bottomHalf.setNodeRef}
-        className="absolute  w-full h-1/2 rounded-t-lg bottom-0"
-      ></div>
-      {mouseIsOver && (
+        className="absolute bottom-0 left-0 h-1/2 w-full rounded-b-[24px]"
+      />
+
+      {topHalf.isOver && (
+        <div className="absolute inset-x-4 top-0 h-1 rounded-full bg-fuchsia-300" />
+      )}
+
+      {(mouseIsOver || isSelected) && (
         <>
-          <div className="h-full absolute right-0 ">
+          <div className="absolute right-4 top-4 z-10 flex items-center gap-2">
+            <span className="rounded-full border border-cyan-300/15 bg-black/55 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-cyan-100/75 backdrop-blur">
+              Drag to move
+            </span>
             <Button
-              className="flex h-full justify-center bg-red-500 border rounded-lg rounded-l-none "
-              variant={"outline"}
+              size="icon"
+              className="h-9 w-9 rounded-full border border-red-300/20 bg-red-400/12 text-red-100 shadow-none backdrop-blur hover:bg-red-400/20"
               onClick={(e) => {
                 e.stopPropagation();
                 removeElements(element.id);
               }}
             >
-              <BiSolidTrash className="h-4 w-4 " />{" "}
+              <Trash2 className="h-4 w-4" />
             </Button>
           </div>
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-pulse ">
-            <p className="text-sm text-muted-foreground">
-              Click for properties or drag to move
-            </p>
+          <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-black/60 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-white/50 backdrop-blur">
+            Click for properties
           </div>
         </>
       )}
-      {topHalf.isOver && (
-        <div className="absolute top-0 rounded-lg rounded-b-none w-full bg-primary h-[4px] "></div>
-      )}
+
       <div
         className={cn(
-          "h-[120px] bg-accent/40 border px-4 py-2 flex w-full items-center rounded-lg pointer-events-none",
-          mouseIsOver && "opacity-30"
+          "pointer-events-none flex min-h-[110px] items-stretch rounded-[22px] transition-opacity",
+          mouseIsOver && "opacity-60",
         )}
       >
         <DesignerElement elementInstance={element} />
       </div>
+
       {bottomHalf.isOver && (
-        <div className="absolute bottom-0 rounded-lg rounded-t-none w-full bg-primary h-[4px] "></div>
+        <div className="absolute inset-x-4 bottom-0 h-1 rounded-full bg-fuchsia-300" />
       )}
+    </div>
+  );
+}
+
+function BuilderPanel({
+  icon,
+  title,
+  description,
+  children,
+}: {
+  icon: ReactNode;
+  title: string;
+  description: string;
+  children: ReactNode;
+}) {
+  return (
+    <aside className="flex min-h-0 flex-col overflow-hidden rounded-[30px] border border-white/10 bg-white/[0.03] shadow-[0_30px_90px_-60px_rgba(0,0,0,0.95)]">
+      <div className="border-b border-white/10 px-5 py-3.5">
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05]">
+            {icon}
+          </div>
+          <div>
+            <p className="font-medium text-white">{title}</p>
+            <p className="text-sm text-white/50">{description}</p>
+          </div>
+        </div>
+      </div>
+      <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden p-4">
+        {children}
+      </div>
+    </aside>
+  );
+}
+
+function PropertiesEmptyState() {
+  return (
+    <div className="flex h-full flex-col justify-between gap-5">
+      <div className="space-y-3">
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-white/55">
+          <SquarePen className="h-3.5 w-3.5 text-fuchsia-200" />
+          Inspector
+        </div>
+        <h3 className="text-2xl font-semibold tracking-tight text-white">
+          Nothing selected yet
+        </h3>
+        <p className="text-sm leading-6 text-white/55">
+          Click any field on the canvas to edit its content, labels, required
+          state, or validation settings from here.
+        </p>
+      </div>
+
+      <div className="space-y-3 rounded-[24px] border border-white/10 bg-black/20 p-4">
+        <p className="text-xs uppercase tracking-[0.18em] text-white/40">
+          Quick tips
+        </p>
+        <div className="space-y-2 text-sm text-white/60">
+          <p>1. Drag a field from the right panel into the canvas.</p>
+          <p>2. Click the dropped field to open its properties here.</p>
+          <p>3. Drag existing fields to reorder your layout.</p>
+        </div>
+      </div>
     </div>
   );
 }

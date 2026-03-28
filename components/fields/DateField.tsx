@@ -34,6 +34,10 @@ import {
 } from "@/components/ui/popover";
 import { format } from "date-fns";
 import { Calendar } from "@/components/ui/calendar";
+import {
+  DesignerElementShell,
+  DesignerPreviewInput,
+} from "../DesignerElementPreview";
 
 const type: ElementsType = "DateField";
 
@@ -93,22 +97,20 @@ function DesignerComponent({
 }) {
   const element = elementInstance as CustomInstance;
 
-  const { label, helperText, placeholder, required } = element.extraAttribute;
+  const { label, helperText, required } = element.extraAttribute;
   return (
-    <div className="flex flex-col gap-1 w-full items-start">
-      <Label className="text-md font-medium flex gap-1">
-        {label}
-        {required && <p>*</p>}
-      </Label>
-      <Button
-        variant={"outline"}
-        className="w-full justify-start text-left font-normal"
-      >
-        <CiCalendar className="mr-2 h-4 w-4" />
-        <span>Pick a Date</span>
-      </Button>
-      {helperText && <p className="text-sm font-medium mt-1">{helperText}</p>}
-    </div>
+    <DesignerElementShell
+      badge="Date picker"
+      title={label}
+      helperText={helperText}
+      required={required}
+      tone="amber"
+    >
+      <DesignerPreviewInput
+        placeholder="Pick a date"
+        prefix={<CiCalendar className="h-4 w-4 text-white/35" />}
+      />
+    </DesignerElementShell>
   );
 }
 

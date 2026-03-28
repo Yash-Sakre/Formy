@@ -1,6 +1,5 @@
 "use server";
 
-import { FormElement } from "@/components/FormElements";
 import prisma from "@/lib/prisma";
 import { formDataSchema, formDataSchemaType } from "@/schemas/form";
 import { currentUser } from "@clerk/nextjs/server";
@@ -149,6 +148,8 @@ export async function GetFormContentByUrl(formUrl :string){
       }
     },
     select:{
+      name:true,
+      description:true,
       content:true
     },
     where:{

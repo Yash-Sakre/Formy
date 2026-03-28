@@ -30,6 +30,7 @@ import { cn } from "@/lib/utils";
 import { LuHeading1, LuHeading2 } from "react-icons/lu";
 import { BsTextParagraph } from "react-icons/bs";
 import { Textarea } from "../ui/textarea";
+import { DesignerElementShell } from "../DesignerElementPreview";
 
 const type: ElementsType = "ParagraphField";
 
@@ -79,13 +80,14 @@ function DesignerComponent({
 
   const { text } = element.extraAttribute;
   return (
-    <div className="flex flex-col gap-1 w-full items-start">
-      <Label className="text-muted-foreground">
-        Paragraph field
-      </Label>
-        <p className="text-xl">{text}</p> 
-      
-    </div>
+    <DesignerElementShell
+      badge="Paragraph"
+      title="Supporting copy"
+      meta="Content"
+      tone="emerald"
+    >
+      <p className="max-w-2xl text-base leading-7 text-white/78">{text}</p>
+    </DesignerElementShell>
   );
 }
 

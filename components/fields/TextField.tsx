@@ -27,6 +27,10 @@ import {
 } from "@/components/ui/form";
 import { Button } from "../ui/button";
 import { cn } from "@/lib/utils";
+import {
+  DesignerElementShell,
+  DesignerPreviewInput,
+} from "../DesignerElementPreview";
 
 
 const type: ElementsType = "TextField";
@@ -91,14 +95,15 @@ function DesignerComponent({
 
   const { label, helperText, placeholder, required } = element.extraAttribute;
   return (
-    <div className="flex flex-col gap-1 w-full items-start">
-      <Label className="text-md font-medium flex gap-1">
-        {label}
-        {required && <p>*</p>}
-      </Label>
-      <Input readOnly disabled placeholder={placeholder} />
-      {helperText && <p className="text-sm font-medium mt-1">{helperText}</p>}
-    </div>
+    <DesignerElementShell
+      badge="Text input"
+      title={label}
+      helperText={helperText}
+      required={required}
+      tone="fuchsia"
+    >
+      <DesignerPreviewInput placeholder={placeholder} />
+    </DesignerElementShell>
   );
 }
 

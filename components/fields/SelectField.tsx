@@ -36,6 +36,10 @@ import {
 } from "@/components/ui/select";
 import { AiOutlineClose } from "react-icons/ai";
 import { toast } from "@/hooks/use-toast";
+import {
+  DesignerElementShell,
+  DesignerPreviewSelect,
+} from "../DesignerElementPreview";
 
 const type: ElementsType = "SelectField";
 
@@ -99,20 +103,36 @@ function DesignerComponent({
 }) {
   const element = elementInstance as CustomInstance;
 
-  const { label, helperText, placeholder, required } = element.extraAttribute;
+  const { label, helperText, placeholder, required, options } =
+    element.extraAttribute;
   return (
-    <div className="flex flex-col gap-1 w-full items-start">
-      <Label className="text-md font-medium flex gap-1">
-        {label}
-        {required && <p>*</p>}
-      </Label>
-      <Select>
-        <SelectTrigger className="w-full">
-          <SelectValue placeholder={placeholder} />
-        </SelectTrigger>
-      </Select>
-      {helperText && <p className="text-sm font-medium mt-1">{helperText}</p>}
-    </div>
+    <DesignerElementShell
+      badge="Select menu"
+      title={label}
+      meta={`${options.length} options`}
+      helperText={helperText}
+      required={required}
+      tone="cyan"
+    >
+      <DesignerPreviewSelect placeholder={placeholder} />
+      {options.length > 0 && (
+        <div className="flex flex-wrap gap-2">
+          {options.slice(0, 3).map((option) => (
+            <span
+              key={option}
+              className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-white/55"
+            >
+              {option}
+            </span>
+          ))}
+          {options.length > 3 && (
+            <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-white/40">
+              +{options.length - 3} more
+            </span>
+          )}
+        </div>
+      )}
+    </DesignerElementShell>
   );
 }
 

@@ -29,6 +29,10 @@ import { Button } from "../ui/button";
 import { cn } from "@/lib/utils";
 import { RiSeparator } from "react-icons/ri";
 import { Separator } from "../ui/separator";
+import {
+  DesignerElementShell,
+  DesignerPreviewSeparator,
+} from "../DesignerElementPreview";
 
 const type: ElementsType = "SeparatorField";
 
@@ -64,15 +68,15 @@ function DesignerComponent({
 }: {
   elementInstance: FormElementInstance;
 }) {
-
   return (
-    <div className="flex flex-col gap-1 w-full items-start">
-      <Label className="text-muted-foreground">
-        Separator field
-      </Label>
-      <Separator/>
-      
-    </div>
+    <DesignerElementShell
+      badge="Separator"
+      title="Visual divider"
+      meta="Layout"
+      tone="amber"
+    >
+      <DesignerPreviewSeparator />
+    </DesignerElementShell>
   );
 }
 

@@ -9,7 +9,7 @@ function Layout({ children }: { children: ReactNode }) {
       <div className="hidden bg-muted lg:flex lg:flex-col lg:justify-center lg:items-center p-12 flex-1">
         <div className="flex flex-col items-center gap-3">
           <div className="flex items-center justify-center gap-2 font-bold text-7xl">
-            <FaWpforms /> Formy
+            <FaWpforms /> Tessera
           </div>
           <h1 className="text-2xl font-bold my-4">
             Effortless Form Creation, Powerful Insights
@@ -20,8 +20,8 @@ function Layout({ children }: { children: ReactNode }) {
             instantly.
           </p>
           <Image
-            src="/formy.png"
-            alt=" Formy"
+            src="/Tessera.png"
+            alt=" Tessera"
             width="900"
             height="300"
             className="mt-8 rounded-lg shadow-xl border border-muted-foreground"

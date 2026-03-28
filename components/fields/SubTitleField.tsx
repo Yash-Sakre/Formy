@@ -28,6 +28,7 @@ import {
 import { Button } from "../ui/button";
 import { cn } from "@/lib/utils";
 import { LuHeading2 } from "react-icons/lu";
+import { DesignerElementShell } from "../DesignerElementPreview";
 
 const type: ElementsType = "SubTitleField";
 
@@ -77,13 +78,21 @@ function DesignerComponent({
 
   const { title } = element.extraAttribute;
   return (
-    <div className="flex flex-col gap-1 w-full items-start">
-      <Label className="text-muted-foreground">
-        SubTitle field
-      </Label>
-        <p className="text-lg">{title}</p> 
-      
-    </div>
+    <DesignerElementShell
+      badge="Subtitle block"
+      title="Section heading"
+      meta="Display"
+      tone="cyan"
+    >
+      <div className="space-y-2">
+        <p className="text-xl font-medium tracking-tight text-white/92">
+          {title}
+        </p>
+        <p className="text-sm text-white/45">
+          Use this to introduce the next section of the form.
+        </p>
+      </div>
+    </DesignerElementShell>
   );
 }
 

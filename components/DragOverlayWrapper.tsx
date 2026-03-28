@@ -44,9 +44,11 @@ function DragOverlayWrapper() {
     } else {
       const DesignerComponent = FormElements[element.type].designerComponent;
 
-      node = (<div className="flex bg-accent h-[120px] rounded-lg w-full py-2 px-4 opacity-60 pointer-events-none ">
-        <DesignerComponent elementInstance={element} />
-      </div>)
+      node = (
+        <div className="pointer-events-none flex min-h-[132px] w-full rounded-[28px] border border-fuchsia-300/25 bg-[linear-gradient(180deg,rgba(20,20,28,0.96),rgba(9,9,14,0.98))] p-4 opacity-90 shadow-[0_32px_90px_-50px_rgba(192,132,252,0.55)]">
+          <DesignerComponent elementInstance={element} />
+        </div>
+      );
     }
   }
 

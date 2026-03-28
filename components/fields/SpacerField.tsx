@@ -29,6 +29,10 @@ import { Button } from "../ui/button";
 import { cn } from "@/lib/utils";
 import { LuHeading1, LuSeparatorHorizontal } from "react-icons/lu";
 import { Slider } from "../ui/slider";
+import {
+  DesignerElementShell,
+  DesignerPreviewSpacer,
+} from "../DesignerElementPreview";
 
 const type: ElementsType = "SpacerField";
 
@@ -78,10 +82,14 @@ function DesignerComponent({
 
   const { height } = element.extraAttribute;
   return (
-    <div className="flex flex-col gap-1 w-full items-center">
-      <Label className="text-muted-foreground">Spacer field : {height}px</Label>
-      <LuSeparatorHorizontal className="h-8 w-8" />
-    </div>
+    <DesignerElementShell
+      badge="Spacer"
+      title="Breathing room"
+      meta={`${height}px`}
+      tone="cyan"
+    >
+      <DesignerPreviewSpacer height={height} />
+    </DesignerElementShell>
   );
 }
 

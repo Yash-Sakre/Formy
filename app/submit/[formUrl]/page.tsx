@@ -20,7 +20,12 @@ async function Submit({params}:{
     
     
   return (
-    <FormSubmitPage formUrl = {params.formUrl} content={formContent} />  
+    <FormSubmitPage
+      formUrl={params.formUrl}
+      title={form.name}
+      description={form.description}
+      content={formContent}
+    />  
   )
 }
 

@@ -28,6 +28,10 @@ import {
 
 import { cn } from "@/lib/utils";
 import { Checkbox } from "../ui/checkbox";
+import {
+  DesignerElementShell,
+  DesignerPreviewCheckboxRow,
+} from "../DesignerElementPreview";
 
 
 const type: ElementsType = "CheckboxField";
@@ -91,20 +95,17 @@ function DesignerComponent({
   const element = elementInstance as CustomInstance;
 
   const { label, helperText, required } = element.extraAttribute;
-  const id=`checkbox-${element.id}`
 
   return (
-    <div className="flex items-top space-x-2">
-      <Checkbox id={id}/>
-      <div className="grid gap-1.5 leading-none">
-        <Label htmlFor={id}>
-          {label}
-          {required && <p>*</p>}
-        </Label>
-        <Input readOnly disabled  />
-        {helperText && <p className="text-sm font-medium mt-1">{helperText}</p>}
-      </div>
-    </div>
+    <DesignerElementShell
+      badge="Checkbox"
+      title="Consent / confirmation"
+      helperText={helperText}
+      required={required}
+      tone="emerald"
+    >
+      <DesignerPreviewCheckboxRow label={label} />
+    </DesignerElementShell>
   );
 }
 
